@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Services - Practice Booking Desk</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="list">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header">
+  <a class="brand" href="index.html">Practice Booking Desk</a>
+  <nav aria-label="Main">
+    <a href="index.html" aria-current="page">Services</a>
+    <a href="notes.html">Data notes</a>
+  </nav>
+</header>
+<main id="main">
+  <h1>Pick a start time</h1>
+  <p class="lede">These services come from a fictional practice file. Choose a start time to narrow the list, then open a service to request it.</p>
+  <form id="controls" class="controls" onsubmit="return false">
+    <fieldset>
+      <legend>Start time</legend>
+      <div id="slot-filter" class="chips"></div>
+    </fieldset>
+    <div class="field">
+      <label for="sort">Sort by</label>
+      <select id="sort">
+        <option value="id">Service ID</option>
+        <option value="price-asc">Price, low to high</option>
+        <option value="price-desc">Price, high to low</option>
+        <option value="duration-asc">Duration, shortest first</option>
+        <option value="duration-desc">Duration, longest first</option>
+      </select>
+    </div>
+  </form>
+  <p id="result-count" class="count" role="status">Loading services.</p>
+  <noscript><p class="notice notice-error">This page needs JavaScript to list the services.</p></noscript>
+  <ul id="service-list" class="grid"></ul>
+  <section id="review" class="review" aria-labelledby="review-title" hidden>
+    <h2 id="review-title"></h2>
+    <p>These records were not shown as services. Nothing was changed or filled in; fix them in the data file.</p>
+    <ul id="review-list"></ul>
+  </section>
+</main>
+<footer class="site-footer"><p id="data-source">Data source: loading.</p></footer>
+<script src="js/csv.js"></script>
+<script src="js/data-fallback.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

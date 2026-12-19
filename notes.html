@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data notes - Practice Booking Desk</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="notes">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header">
+  <a class="brand" href="index.html">Practice Booking Desk</a>
+  <nav aria-label="Main">
+    <a href="index.html">Services</a>
+    <a href="notes.html" aria-current="page">Data notes</a>
+  </nav>
+</header>
+<main id="main" class="prose">
+  <h1>Data notes</h1>
+  <p class="lede">How the service pages read the supplied practice file, and what they do when a record looks wrong.</p>
+
+  <h2>Fields</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Field table, scrolls sideways on small screens">
+    <table>
+      <thead><tr><th scope="col">Field</th><th scope="col">Unit or format</th><th scope="col">Rule used by the pages</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><code>service_id</code></th><td>Text, for example SERVICE-0001</td><td>Required, pattern <code>SERVICE-0000</code>, unique</td></tr>
+        <tr><th scope="row"><code>name</code></th><td>Text</td><td>Required. Names can repeat (Sample A, B, C), so the ID identifies a service</td></tr>
+        <tr><th scope="row"><code>duration_min</code></th><td>Minutes</td><td>Required, whole number from 1 to 480</td></tr>
+        <tr><th scope="row"><code>price</code></th><td>Number as supplied; currency not stated</td><td>Required, 0 or more</td></tr>
+        <tr><th scope="row"><code>available_slot</code></th><td>HH:MM, 24-hour</td><td>Required, 00:00 to 23:59</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>What happens to bad records</h2>
+  <ul>
+    <li>A record that breaks a rule is not shown as a service.</li>
+    <li>It is listed under "need review" on the Services page with the reason.</li>
+    <li>Missing values are never replaced with a default such as 0 or an empty time.</li>
+  </ul>
+
+  <h2>Limits</h2>
+  <ul>
+    <li>The data dictionary does not name a currency, so prices are shown as plain numbers.</li>
+    <li>Requesting a slot only shows a message on screen. Nothing is stored or sent.</li>
+  </ul>
+</main>
+<footer class="site-footer"><p id="data-source">Data source: loading.</p></footer>
+<script src="js/csv.js"></script>
+<script src="js/data-fallback.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
