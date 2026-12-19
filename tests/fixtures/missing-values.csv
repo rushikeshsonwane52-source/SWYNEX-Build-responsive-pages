@@ -1,0 +1,4 @@
+service_id,name,duration_min,price,available_slot
+SERVICE-0101,Synthetic Good,30,100,09:00
+SERVICE-0102,Synthetic No Price,45,,11:00
+SERVICE-0103,,20,80,15:30

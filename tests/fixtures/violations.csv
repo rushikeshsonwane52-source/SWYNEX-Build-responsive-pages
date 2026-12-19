@@ -1,0 +1,8 @@
+service_id,name,duration_min,price,available_slot
+SERVICE-0201,Synthetic Good,30,100,09:00
+SERVICE-0202,Negative Duration,-5,100,10:00
+SERVICE-0203,Bad Time,30,100,25:61
+BAD-ID,Bad Id,30,100,09:00
+SERVICE-0201,Duplicate Id,30,100,09:00
+SERVICE-0206,Too Long,900,100,09:00
+SERVICE-0207,Text Price,30,abc,09:00
